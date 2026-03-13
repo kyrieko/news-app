@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd D:/news-app-2 && npm install @clerk/nextjs 2>&1)",
+      "Bash(npm install:*)",
+      "Bash(node -e \"const m = require\\('@clerk/nextjs/server'\\); console.log\\(Object.keys\\(m\\).filter\\(k => k.includes\\('iddleware'\\)\\)\\)\")",
+      "Bash(node -e \"const m = require\\('@clerk/nextjs'\\); console.log\\(Object.keys\\(m\\).filter\\(k => k.toLowerCase\\(\\).includes\\('show'\\) || k.includes\\('SignIn'\\) || k.includes\\('SignUp'\\) || k.includes\\('User'\\)\\)\\)\")",
+      "Bash(cd D:/news-app-2 && npm run dev 2>&1 | head -30)"
+    ]
+  }
+}
