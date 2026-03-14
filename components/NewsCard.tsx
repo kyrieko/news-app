@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useAuth, useClerk } from '@clerk/nextjs';
 import { News, NewsCategory } from '@/types';
 import ReaderModal from '@/components/ReaderModal';
 
@@ -17,7 +18,39 @@ type Props = {
 };
 
 export default function NewsCard({ news }: Props) {
+  const { isSignedIn } = useAuth();
+  const { openSignIn } = useClerk();
   const [showReader, setShowReader] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState(false);
+
+  // Notion에 뉴스 저장
+  const handleSaveToNotion = async () => {
+    // 미로그인 시 Clerk 로그인 모달 표시
+    if (!isSignedIn) {
+      openSignIn({ fallbackRedirectUrl: '/dashboard' });
+      return;
+    }
+    if (saving || saved) return;
+    setSaving(true);
+    try {
+      const res = await fetch('/api/notion', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(news),
+      });
+      if (!res.ok) {
+        const { error } = await res.json();
+        alert(error ?? 'Notion 저장에 실패했습니다.');
+        return;
+      }
+      setSaved(true);
+    } catch {
+      alert('네트워크 오류가 발생했습니다.');
+    } finally {
+      setSaving(false);
+    }
+  };
 
   // 날짜를 한국어 형식으로 변환
   const formattedDate = new Date(news.publishedAt).toLocaleDateString('ko-KR', {
@@ -57,12 +90,13 @@ export default function NewsCard({ news }: Props) {
             >
               원문 보기
             </button>
-            {/* Notion 저장 버튼 — 추후 구현 */}
+            {/* Notion 저장 버튼 */}
             <button
-              className="rounded-lg bg-zinc-900 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-zinc-700 dark:bg-zinc-50 dark:text-zinc-900 dark:hover:bg-zinc-200"
-              disabled
+              onClick={handleSaveToNotion}
+              disabled={saving || saved}
+              className="rounded-lg bg-zinc-900 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-zinc-700 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-zinc-50 dark:text-zinc-900 dark:hover:bg-zinc-200"
             >
-              Notion 저장
+              {saving ? '저장 중...' : saved ? '저장됨' : 'Notion 저장'}
             </button>
           </div>
         </div>

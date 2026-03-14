@@ -36,6 +36,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# MCP 설정 (API 키 포함)
+.mcp.json
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
