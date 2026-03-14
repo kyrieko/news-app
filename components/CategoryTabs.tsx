@@ -13,7 +13,11 @@ const TABS: { label: string; value: NewsCategory | '' }[] = [
   { label: '기타', value: '기타' },
 ];
 
-export default function CategoryTabs() {
+type Props = {
+  basePath?: string;
+};
+
+export default function CategoryTabs({ basePath = '/' }: Props) {
   const searchParams = useSearchParams();
   const currentCategory = searchParams.get('category') ?? '';
 
@@ -21,7 +25,7 @@ export default function CategoryTabs() {
     <div className="flex gap-2 flex-wrap">
       {TABS.map((tab) => {
         const isActive = tab.value === currentCategory;
-        const href = tab.value ? `/?category=${encodeURIComponent(tab.value)}` : '/';
+        const href = tab.value ? `${basePath}?category=${encodeURIComponent(tab.value)}` : basePath;
 
         return (
           <Link
