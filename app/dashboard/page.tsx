@@ -3,6 +3,7 @@ import { getNewsList } from '@/data/news';
 import { NewsRow, News, NewsCategory } from '@/types';
 import NewsCard from '@/components/NewsCard';
 import CategoryTabs from '@/components/CategoryTabs';
+import CollectButton from '@/components/CollectButton';
 
 // 유효한 카테고리 목록
 const VALID_CATEGORIES: NewsCategory[] = ['산업 전반', '바이브 코딩', 'LLM 관련', '기타'];
@@ -38,9 +39,13 @@ export default async function DashboardPage({ searchParams }: Props) {
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8">
-      <h1 className="mb-6 text-2xl font-bold text-zinc-900 dark:text-zinc-50">
-        대시보드
-      </h1>
+      {/* 헤더: 제목 + 뉴스 수집 버튼 */}
+      <div className="mb-6 flex items-center justify-between">
+        <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">
+          대시보드
+        </h1>
+        <CollectButton />
+      </div>
 
       {/* 카테고리 탭 */}
       <Suspense>

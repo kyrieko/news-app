@@ -60,8 +60,11 @@ ${content}
     throw new Error('Claude API 응답에서 텍스트를 찾을 수 없습니다.');
   }
 
+  // 코드 블록(```json ... ```)으로 감싸진 경우 JSON 부분만 추출
+  const jsonText = textBlock.text.replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/i, '').trim();
+
   // JSON 파싱
-  const parsed = JSON.parse(textBlock.text) as TranslateResult;
+  const parsed = JSON.parse(jsonText) as TranslateResult;
 
   // 카테고리 유효성 검사
   const validCategories: NewsCategory[] = ['산업 전반', '바이브 코딩', 'LLM 관련', '기타'];
